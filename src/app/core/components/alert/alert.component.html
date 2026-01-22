@@ -1,0 +1,9 @@
+<div class="alert-container" *ngIf="alertMessage$ | async as message; else empty">
+  <div class="alert-content">
+    <span class="alert-icon">ℹ️</span>
+    <span class="alert-text">{{ message }}</span>
+    <button class="alert-close" (click)="onClose()">✕</button>
+  </div>
+</div>
+
+<ng-template #empty></ng-template>

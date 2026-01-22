@@ -1,0 +1,26 @@
+<section class="products-card">
+  <header class="products-card__header">
+    <h2>Productos</h2>
+    <div class="spinner" *ngIf="loading$ | async">Cargando...</div>
+  </header>
+
+  <div class="products-card__body" *ngIf="(products$ | async) as products; else empty">
+    <ul class="products-list" *ngIf="products.length; else empty">
+      <li class="products-list__item" *ngFor="let product of products">
+        <div class="products-list__name">{{ product.nombre }}</div>
+        <div class="products-list__meta">
+          <span class="price">{{ product.precio | currency:'USD':'symbol':'1.2-2' }}</span>
+          <span class="stock">Stock: {{ product.stock }}</span>
+        </div>
+        <div class="products-list__date">Creado: {{ product.fechaCreacion | date:'short' }}</div>
+        <button class="add-to-cart-btn" (click)="addToCart(product)">
+          🛍️ Agregar al carrito
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <ng-template #empty>
+    <p class="empty">No hay productos disponibles.</p>
+  </ng-template>
+</section>
