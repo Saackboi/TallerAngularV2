@@ -21,6 +21,10 @@ export class LoginComponent {
 
   constructor(private authService: AuthService, private router: Router) {}
 
+  goToRegister(): void {
+    this.router.navigate(['/register']);
+  }
+
   onLogin(): void {
     this.error = '';
     this.success = false;

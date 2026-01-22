@@ -1,0 +1,28 @@
+<div class="order-card" [formGroup]="form">
+  <h3>Orden rápida</h3>
+
+  <div class="add-row">
+    <select #sel>
+      <option value="">Seleccionar producto...</option>
+      <option *ngFor="let p of products" [value]="p.id">{{ p.nombre }} — {{ p.precio | currency:'USD' }}</option>
+    </select>
+    <button (click)="addSelectedProduct(sel.value)">Añadir</button>
+    <button (click)="addEmptyItem()">Añadir vacío</button>
+  </div>
+
+  <table class="order-table" *ngIf="items.length > 0">
+    <thead>
+      <tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th></th></tr>
+    </thead>
+    <tbody formArrayName="items">
+      <tr *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+        <td><input formControlName="nombre" /></td>
+        <td><input formControlName="precio" type="number" /></td>
+        <td><input formControlName="cantidad" type="number" min="1" /></td>
+        <td><button (click)="removeItem(i)">Quitar</button></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="order-total">Total: {{ total | currency:'USD' }}</div>
+</div>

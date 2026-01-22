@@ -1,0 +1,48 @@
+<div class="card-wrapper">
+  <form class="card" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <h2 class="title">Crear cuenta</h2>
+
+    <div *ngIf="error" class="alert error">{{ error }}</div>
+    <div *ngIf="success" class="alert success">Registro exitoso. Redirigiendo...</div>
+
+
+    <div class="field">
+      <label class="label">Email</label>
+      <input class="input" type="email" formControlName="email" placeholder="usuario@ejemplo.com" />
+      <div class="error" *ngIf="email?.invalid && email?.touched">
+        <small *ngIf="email?.errors?.['required']">El email es obligatorio.</small>
+        <small *ngIf="email?.errors?.['email']">Ingresa un email válido.</small>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Contraseña</label>
+      <input class="input" type="password" formControlName="password" placeholder="Mínimo 8 caracteres" />
+      <div class="error" *ngIf="password?.invalid && password?.touched">
+        <small *ngIf="password?.errors?.['required']">La contraseña es obligatoria.</small>
+        <small *ngIf="password?.errors?.['minlength']">La contraseña debe tener al menos 8 caracteres.</small>
+      </div>
+    </div>
+
+    <div class="field checkbox">
+      <label class="label"><input type="checkbox" formControlName="requireUsername" /> Deseo establecer un nombre de usuario</label>
+    </div>
+
+    <div class="field" *ngIf="form.get('requireUsername')?.value">
+      <label class="label">Nombre de usuario</label>
+      <input class="input" type="text" formControlName="username" placeholder="Usuario (mín. 3 caracteres)" />
+      <div class="error" *ngIf="form.get('username')?.invalid && form.get('username')?.touched">
+        <small *ngIf="form.get('username')?.errors?.['required']">El nombre de usuario es obligatorio.</small>
+        <small *ngIf="form.get('username')?.errors?.['minlength']">Mínimo 3 caracteres.</small>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="submit" [disabled]="form.invalid || loading">
+        <span *ngIf="!loading">Crear cuenta</span>
+        <span *ngIf="loading">Guardando...</span>
+      </button>
+      <button class="btn link" type="button" (click)="goToLogin()">Ir a login</button>
+    </div>
+  </form>
+</div>

@@ -29,6 +29,10 @@
       <button type="submit" [disabled]="loading">
         {{ loading ? 'Cargando...' : 'Iniciar Sesión' }}
       </button>
+  
+          <div class="below">
+            <small>¿No tienes cuenta? <a (click)="goToRegister()">Regístrate</a></small>
+          </div>
 
       <p class="error" *ngIf="error">{{ error }}</p>
       <p class="success" *ngIf="success">¡Sesión iniciada correctamente!</p>

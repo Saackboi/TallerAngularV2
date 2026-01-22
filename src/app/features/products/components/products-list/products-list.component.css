@@ -34,6 +34,16 @@
   gap: 12px;
 }
 
+.layout{
+  display: block;
+}
+
+.actions{display:flex;gap:8px;margin-top:8px}
+
+.add-to-order-btn{background:#10b981;color:white;border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.add-to-order-btn[disabled]{opacity:0.5;cursor:not-allowed;background:#94d3b8}
+.badge-out{background:#ef4444;color:white;padding:2px 6px;border-radius:6px;font-size:12px}
+
 .products-list__item {
   border: 1px solid #e5e7eb;
   border-radius: 10px;

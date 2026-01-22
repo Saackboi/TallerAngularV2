@@ -1,0 +1,5 @@
+.order-card{border:1px solid #e5e7eb;border-radius:10px;padding:12px;background:#fff}
+.add-row{display:flex;gap:8px;margin-bottom:8px}
+.order-table{width:100%;border-collapse:collapse}
+.order-table input{width:100%;padding:6px}
+.order-total{margin-top:8px;font-weight:700;color:#111}

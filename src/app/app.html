@@ -2,8 +2,8 @@
 
 <!-- Contenedor principal con navegación -->
 <div style="min-height: 100vh; display: flex; flex-direction: column;">
-  <!-- Header global con contador del carrito -->
-  <app-header></app-header>
+  <!-- Header global con contador del carrito (visible sólo si está autenticado y no en login/register) -->
+  <app-header *ngIf="showHeader$ | async"></app-header>
   
   <!-- Componente global de alertas -->
   <app-alert></app-alert>
